@@ -1,56 +1,116 @@
-<section>
-	<header class="main">
-		<h1>Simulation</h1>
-	</header>
+<!DOCTYPE HTML>
+<!--
+	Documentation
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Simulation - RollMeter</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+	</head>
+	<body class="is-preload">
+		<div id="wrapper">
 
-	<p>RollMeter is simulated in Tinkercad Circuits with an Arduino Uno. Open the simulation: <a href="PASTE-YOUR-TINKERCAD-LINK">Tinkercad link</a>.</p>
+			<div id="main">
+				<div class="inner">
 
-	<!-- Add a screenshot of the working circuit, then remove these comment marks:
-	<span class="image main"><img src="images/YOUR-CIRCUIT.png" alt="Tinkercad circuit of the RollMeter" /></span>
-	-->
+					<header id="header">
+						<a href="index.html" class="logo"><strong>Documentation</strong></a>
+					</header>
 
-	<hr class="major" />
+					<section>
+						<header class="main">
+							<h1>Simulation</h1>
+						</header>
 
-	<h2>How it works</h2>
-	<p>The wheel is 100 cm around and the encoder disc has 50 slots, so each pulse means 2 cm of travel. The Arduino counts pulses and shows the distance on a 16x2 LCD in meters or feet.</p>
-	<p>Tinkercad has no slotted-disc sensor, so a push button stands in for the infrared sensor. Holding it simulates rolling the wheel at walking speed, and a quick click is one pulse.</p>
+						<p>RollMeter is simulated in Tinkercad Circuits with an Arduino Uno. Open the simulation: <a href="PASTE-YOUR-TINKERCAD-LINK">Tinkercad link</a>.</p>
 
-	<h2>Parts</h2>
-	<ul>
-		<li>Arduino Uno and breadboard</li>
-		<li>LCD 16x2</li>
-		<li>Three push buttons</li>
-		<li>220 &Omega; resistor for the LCD backlight</li>
-	</ul>
+						<!-- Add a screenshot of the working circuit, then remove these comment marks:
+						<span class="image main"><img src="images/YOUR-CIRCUIT.png" alt="Tinkercad circuit of the RollMeter" /></span>
+						-->
 
-	<h2>Pin connections</h2>
-	<div class="table-wrapper">
-		<table>
-			<thead>
-				<tr><th>Arduino pin</th><th>Connected to</th></tr>
-			</thead>
-			<tbody>
-				<tr><td>D2</td><td>Pulse button (stands in for the IR sensor)</td></tr>
-				<tr><td>D3</td><td>ZERO / HOLD button</td></tr>
-				<tr><td>D4</td><td>UNIT button</td></tr>
-				<tr><td>D12</td><td>LCD RS</td></tr>
-				<tr><td>D11</td><td>LCD E</td></tr>
-				<tr><td>D10, D9, D8, D7</td><td>LCD DB4, DB5, DB6, DB7</td></tr>
-			</tbody>
-		</table>
-	</div>
+						<hr class="major" />
 
-	<h2>Tests</h2>
-	<ul>
-		<li>50 clicks of the pulse button should show about 1.00 m. Result: [fill in]</li>
-		<li>One tap on ZERO / HOLD freezes the reading and shows HOLD. Result: [fill in]</li>
-		<li>Holding ZERO / HOLD for over a second resets to 0.00. Result: [fill in]</li>
-		<li>UNIT switches between m and ft. Result: [fill in]</li>
-	</ul>
+						<h2>How it works</h2>
+						<p>The wheel is 100 cm around and the encoder disc has 50 slots, so each pulse means 2 cm of travel. The Arduino counts pulses and shows the distance on a 16x2 LCD in meters or feet.</p>
+						<p>Tinkercad has no slotted-disc sensor, so a push button stands in for the infrared sensor. Holding it simulates rolling the wheel at walking speed, and a quick click is one pulse.</p>
 
-	<h2>Code</h2>
-	<p>Download the Arduino code: <a href="files/rollmeter.ino">rollmeter.ino</a>. A switch at the top of the code swaps the button for the real sensor input.</p>
+						<h2>Parts</h2>
+						<ul>
+							<li>Arduino Uno and breadboard</li>
+							<li>LCD 16x2</li>
+							<li>Three push buttons</li>
+							<li>220 &Omega; resistor for the LCD backlight</li>
+						</ul>
 
-	<h2>Limitations</h2>
-	<p>The simulation uses a button in place of the sensor. One sensor can't tell direction, so the wheel only counts forward.</p>
-</section>
+						<h2>Pin connections</h2>
+						<div class="table-wrapper">
+							<table>
+								<thead>
+									<tr><th>Arduino pin</th><th>Connected to</th></tr>
+								</thead>
+								<tbody>
+									<tr><td>D2</td><td>Pulse button (stands in for the IR sensor)</td></tr>
+									<tr><td>D3</td><td>ZERO / HOLD button</td></tr>
+									<tr><td>D4</td><td>UNIT button</td></tr>
+									<tr><td>D12</td><td>LCD RS</td></tr>
+									<tr><td>D11</td><td>LCD E</td></tr>
+									<tr><td>D10, D9, D8, D7</td><td>LCD DB4, DB5, DB6, DB7</td></tr>
+								</tbody>
+							</table>
+						</div>
+
+						<h2>Tests</h2>
+						<ul>
+							<li>50 clicks of the pulse button should show about 1.00 m. Result: [fill in]</li>
+							<li>One tap on ZERO / HOLD freezes the reading and shows HOLD. Result: [fill in]</li>
+							<li>Holding ZERO / HOLD for over a second resets to 0.00. Result: [fill in]</li>
+							<li>UNIT switches between m and ft. Result: [fill in]</li>
+						</ul>
+
+						<h2>Code</h2>
+						<p>Download the Arduino code: <a href="files/rollmeter.ino">rollmeter.ino</a>. A switch at the top of the code swaps the button for the real sensor input.</p>
+
+						<h2>Limitations</h2>
+						<p>The simulation uses a button in place of the sensor. One sensor can't tell direction, so the wheel only counts forward.</p>
+					</section>
+
+				</div>
+			</div>
+
+			<div id="sidebar">
+				<div class="inner">
+
+					<nav id="menu">
+						<header class="major">
+							<h2>Menu</h2>
+						</header>
+						<ul>
+							<li><a href="index.html">Homepage</a></li>
+							<li><a href="Design.html">Design</a></li>
+							<li><a href="Simulation.html">Simulation</a></li>
+							<li><a href="Process.html">Process</a></li>
+							<li><a href="References.html">References</a></li>
+						</ul>
+					</nav>
+
+					<footer id="footer">
+						<p class="copyright">&copy; Jigme Namgyel Thinley. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+					</footer>
+
+				</div>
+			</div>
+
+		</div>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
