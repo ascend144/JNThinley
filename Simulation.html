@@ -76,6 +76,52 @@
 						<h2>Limitations</h2>
 						<p>The simulation uses a button in place of the sensor. One sensor can't tell direction, so the wheel only counts forward.</p>
 					</section>
+					<h2>How the LCD is wired</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 20px; align-items: start; margin-bottom: 2em; text-align: center;">
+
+    <figure style="margin: 0;">
+        <a href="images/lcd1.png"><img src="images/lcd1.png" alt="LCD power pins wired to the breadboard rails" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
+        <h3 style="margin: 0.6em 0 0.1em;">1. Power the display</h3>
+        <p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
+        <p>Connect the LCD's GND to the &minus; rail and VCC to the + rail. This gives the display 5V from the Arduino and a path back to ground.</p>
+    </figure>
+
+    <figure style="margin: 0;">
+        <a href="images/lcd2.png"><img src="images/lcd2.png" alt="LCD VO pin wired to ground" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
+        <h3 style="margin: 0.6em 0 0.1em;">2. Set the contrast</h3>
+        <p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
+        <p>Connect VO to the &minus; rail. VO controls how dark the characters look, and ground gives full contrast so the text is easy to read.</p>
+    </figure>
+
+    <figure style="margin: 0;">
+        <a href="images/lcd3.png"><img src="images/lcd3.png" alt="LCD RW pin wired to ground" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
+        <h3 style="margin: 0.6em 0 0.1em;">3. Set write mode</h3>
+        <p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
+        <p>Connect RW to the &minus; rail. Held at ground, it means write only: the Arduino sends data to the display and never reads from it.</p>
+    </figure>
+
+    <figure style="margin: 0;">
+        <a href="images/lcd4.png"><img src="images/lcd4.png" alt="LCD RS and E pins wired to D12 and D11" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
+        <h3 style="margin: 0.6em 0 0.1em;">4. Connect the control pins</h3>
+        <p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
+        <p>Connect RS to D12 and E to D11. RS tells the display whether it is getting a command or a character, and E is a pulse that says &ldquo;read the data now&rdquo;.</p>
+    </figure>
+
+    <figure style="margin: 0;">
+        <a href="images/lcd5.png"><img src="images/lcd5.png" alt="LCD data pins wired to D10, D9, D8 and D7" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
+        <h3 style="margin: 0.6em 0 0.1em;">5. Connect the data pins</h3>
+        <p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
+        <p>Connect DB4, DB5, DB6 and DB7 to D10, D9, D8 and D7. These four wires carry the characters. DB0 to DB3 stay empty because the code uses 4-bit mode, which saves four pins.</p>
+    </figure>
+
+    <figure style="margin: 0;">
+        <a href="images/lcd6.png"><img src="images/lcd6.png" alt="Backlight resistor and LED pins wired" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
+        <h3 style="margin: 0.6em 0 0.1em;">6. Wire the backlight</h3>
+        <p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
+        <p>Connect the first LED pin to the + rail through a 220 &Omega; resistor, and the last LED pin to the &minus; rail. The resistor limits the current so the backlight isn't damaged.</p>
+    </figure>
+
+</div>
 
 				</div>
 			</div>
