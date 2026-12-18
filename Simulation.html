@@ -77,14 +77,14 @@
         					<a href="images/simulation3.png"><img src="images/simulation3.png" alt="LCD connected to the Arduino, the power rails and the backlight resistor" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
         						<h3 style="margin: 0.6em 0 0.1em;">3. Wire the LCD</h3>
         						<p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
-       						 <p>Connect the LCD's GND, VO and RW to the &minus; rail and VCC to the + rail. Connect RS to D12, E to D11 and DB4 to DB7 to D10, D9, D8 and D7 with blue wires. Wire the backlight through the 220 &Omega; resistor, which limits the current so the backlight isn't damaged.</p>
+       						 <p>Connect VCC to the + rail (5V) to power the screen, and connect GND, RW (write-only mode), and VO (contrast) to the – rail. Use blue wires to link the signal pins (RS→D12, E→D11, DB4–DB7→D10–D7) so the Arduino can send text to the display. Power the backlight through the 220 Ω resistor to protect the LED from too much current.</p>
    							 </figure>
 
     						<figure style="margin: 0;">
         					<a href="images/simulation4.png"><img src="images/simulation4.png" alt="Three pushbuttons wired to Arduino pins 2, 3 and 4 and to the ground rail" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
         						<h3 style="margin: 0.6em 0 0.1em;">4. Add the three buttons</h3>
         						<p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
-        						<p>Connect one leg of each button to the Arduino with an orange wire, and the diagonally opposite leg to the &minus; rail. The pulse button goes to D2, ZERO / HOLD to D3 and UNIT to D4.</p>
+        						<p>Wire one leg of each button to the Arduino (D2 for Pulse, D3 for ZERO/HOLD, D4 for UNIT) with orange wires, and the diagonally opposite leg to the – rail. Using opposite legs guarantees a proper switch connection, and the code's INPUT_PULLUP mode eliminates the need for external resistors—pressing a button connects the pin to ground to trigger it.</p>
     						</figure>
 
 						</div>
