@@ -6,7 +6,7 @@
 -->
 <html>
 	<head>
-		<title>Simulation - RollMeter</title>
+		<title>The other projects</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
@@ -23,10 +23,10 @@
 
 					<section>
 						<header class="main">
-							<h1>Simulation</h1>
+							<h1>Projects</h1>
 						</header>
 
-						<p>The RollMeter is simulated on Tinkercad using an arduino Uno <a href="https://www.tinkercad.com/things/a88xQLbfqxE-rock-n-roll?sharecode=b7N9ncrsVwZZWCZi1YSo5al2dgYYyt-yr0byrfgga3ce">Tinkercad link</a>.</p>
+						<p>Besides the rollmeter there are 2 other projects that i have thought of making,there is no model or simulation for them it only the ideas and goal for each<a href="https://www.tinkercad.com/things/a88xQLbfqxE-rock-n-roll?sharecode=b7N9ncrsVwZZWCZi1YSo5al2dgYYyt-yr0byrfgga3ce">Tinkercad link</a>.</p>
 
 						<!-- Add a screenshot of the working circuit, then remove these comment marks:
 						<span class="image main"><img src="images/YOUR-CIRCUIT.png" alt="Tinkercad circuit of the RollMeter" /></span>
@@ -34,63 +34,13 @@
 
 						<hr class="major" />
 
-						<h2>How it works</h2>
-							<p>The wheel is 15 cm across, which makes it about 47.1 cm around. The encoder disc fixed to its axle has 50 slots, so one full turn of the wheel gives 50 pulses and each pulse means about 0.94 cm of travel, or roughly 106 pulses per metre. The Arduino counts the pulses, multiplies by that distance and shows the result on a 16x2 LCD in meters or feet.</p>
-							<p>Tinkercad has no slotted-disc sensor, so a push button stands in for the infrared sensor. Each press is one slot passing, and holding the button simulates rolling the wheel at walking pace.</p>
-						<h2>Parts</h2>
+						<h2>Stock box</h2>
+							<p>A small box for the Fablab that helps you find parts. You hold a button ask where a certain part is and the box shows which shelf it is on using an lcd screen</p>
+	
+						<h2>Desk Radar</h2>
 						<ul>
-							<li>Arduino Uno and breadboard</li>
-							<li>LCD 16x2</li>
-							<li>Three push buttons</li>
-							<li>220 &Omega; resistor for the LCD backlight</li>
+							<p>A tabletop sonar scanner built with an arduino,an ultrasonic sensor and a micro servo.The servo sweeps the sensor through 180 degrees to map movement on a live radar display on a mac.it alerts people of movement while we are not present.</p>
 						</ul>
-						<span class="image main"><img src="images/simulation1.png" alt="Tinkercad circuit of the RollMeter" /></span>
-						
-						<h2>Tests</h2>
-						<ul>
-							<li>106 clicks of the pulse button should show about 1.00 m (each pulse is about 0.94 cm)</li>
-							<li>One tap on ZERO / HOLD freezes the reading and shows HOLD</li>
-							<li>Holding ZERO / HOLD for over a second resets to 0.00</li>
-							<li>UNIT switches between m and ft</li>
-						</ul>
-
-						<h2>Limitations</h2>
-						<p>The simulation uses a button in place of the sensor. One sensor can't tell direction, so the wheel only counts forward.</p>
-					</section>
-					<h2>Build steps</h2>
-						<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px 24px; align-items: start; margin-bottom: 2em; text-align: center;">
-    						<figure style="margin: 0;">
-       					 <a href="images/simulation1.png"><img src="images/simulation1.png" alt="Tinkercad workspace with the Arduino, breadboard, LCD, resistor and three buttons placed" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
-        					<h3 style="margin: 0.6em 0 0.1em;">1. Open a circuit and add the parts</h3>
-        						<p style="margin: 0 0 0.3em; color: #3b5a9a;">Assembling the parts</p>
-        						<p>Create a new circuit named RollMeter. Add an Arduino Uno, a breadboard, a 16 x 2 LCD, a 220 &Omega; resistor and three pushbuttons.</p>
-    						</figure>
-
-    						<figure style="margin: 0;">
-        					<a href="images/simulation2.png"><img src="images/simulation2.png" alt="Arduino 5V and GND wired to the breadboard power rails" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
-        					<h3 style="margin: 0.6em 0 0.1em;">2. Power the breadboard</h3>
-        						<p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
-        						<p>Connect the Arduino's 5V pin to the + rail with a red wire and a GND pin to the &minus; rail with a black wire. Every part that needs power or ground will connect to these rails.</p>
-    						</figure>
-
-    						<figure style="margin: 0;">
-        					<a href="images/simulation3.png"><img src="images/simulation3.png" alt="LCD connected to the Arduino, the power rails and the backlight resistor" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
-        						<h3 style="margin: 0.6em 0 0.1em;">3. Wire the LCD</h3>
-        						<p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
-       						 <p>Connect the LCD's GND, VO and RW to the &minus; rail and VCC to the + rail. Connect RS to D12, E to D11 and DB4 to DB7 to D10, D9, D8 and D7 with blue wires. Wire the backlight through the 220 &Omega; resistor, which limits the current so the backlight isn't damaged.</p>
-   							 </figure>
-
-    						<figure style="margin: 0;">
-        					<a href="images/simulation4.png"><img src="images/simulation4.png" alt="Three pushbuttons wired to Arduino pins 2, 3 and 4 and to the ground rail" style="width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #f3f3f3; border-radius: 6px;" /></a>
-        						<h3 style="margin: 0.6em 0 0.1em;">4. Add the three buttons</h3>
-        						<p style="margin: 0 0 0.3em; color: #3b5a9a;">Connecting</p>
-        						<p>Connect one leg of each button to the Arduino with an orange wire, and the diagonally opposite leg to the &minus; rail. The pulse button goes to D2, ZERO / HOLD to D3 and UNIT to D4.</p>
-    						</figure>
-
-						</div>
-
-				</div>
-			</div>
 
 			<div id="sidebar">
 				<div class="inner">
